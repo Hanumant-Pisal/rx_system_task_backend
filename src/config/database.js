@@ -1,15 +1,12 @@
-const mongoose = require("mongoose");
 
-const connection = async () => {
-  try {
-    await mongoose.connect(process.env.MONGODB_URL);
+const mongoose = require('mongoose');
+const { env } = require('./env');
 
-    console.log("database is connected successfully");
+async function connectDB() {
+  mongoose.set('strictQuery', true);
+  await mongoose.connect(env.MONGODB_URL);
 
-  } catch (error) {
-    
-    console.log("database is not connect");
-  }
-};
+  console.log('Database connected successfully');
+}
 
-connection();
+module.exports = { connectDB };
