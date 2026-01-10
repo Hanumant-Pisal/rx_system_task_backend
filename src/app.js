@@ -8,7 +8,7 @@ const { notFound, errorHandler } = require('./middlewares/error.Middleware');
 
 
 const authRoutes = require('./routes/auth.Routes');
-
+const userRoutes = require('./routes/user.Routes');
 
 const app = express();
 
@@ -43,6 +43,8 @@ app.get('/health', (_req, res) => res.json({ status: 'ok' }));
 
 
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+
 
 
 
