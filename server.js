@@ -2,7 +2,7 @@ const express = require('express');
 
 const app = express();
 require("dotenv").config()
-require("./config/database")
+require("./src/config/database")
 
 const port = process.env.PORT
 
